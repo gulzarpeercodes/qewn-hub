@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voxelcraft — a tiny Minecraft-like game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; height: 100%; background: #87ceeb; }
+  body { font-family: 'Courier New', monospace; user-select: none; }
+  canvas { display: block; }
+  #crosshair {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    color: rgba(255,255,255,0.9); font-size: 22px; font-weight: bold;
+    text-shadow: 0 0 3px rgba(0,0,0,0.8); pointer-events: none; z-index: 5;
+  }
+  #info {
+    position: fixed; left: 10px; top: 8px; color: #fff; font-size: 13px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.9); pointer-events: none; z-index: 5;
+  }
+  #underwater {
+    position: fixed; inset: 0; background: rgba(20, 60, 160, 0.35);
+    display: none; pointer-events: none; z-index: 4;
+  }
+  #hotbar {
+    position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%);
+    display: flex; gap: 4px; z-index: 6;
+  }
+  .slot {
+    width: 48px; height: 48px; box-sizing: border-box;
+    border: 2px solid rgba(20,20,20,0.75); background: rgba(0,0,0,0.35);
+    display: flex; align-items: center; justify-content: center; position: relative;
+    cursor: pointer;
+  }
+  .slot.selected { border-color: #fff; background: rgba(255,255,255,0.18); }
+  .slot canvas { width: 32px; height: 32px; image-rendering: pixelated; }
+  .slot span {
+    position: absolute; left: 3px; top: 1px; color: #ddd; font-size: 10px;
+    text-shadow: 1px 1px 1px #000;
+  }
+  #overlay {
+    position: fixed; inset: 0; z-index: 10; display: flex;
+    align-items: center; justify-content: center;
+    background: rgba(10, 20, 35, 0.62); cursor: pointer;
+  }
+  #panel {
+    background: rgba(15, 25, 40, 0.92); border: 2px solid #4a6a92;
+    padding: 28px 40px; color: #e8f0f8; text-align: center; max-width: 460px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+  #panel h1 {
+    margin: 0 0 4px; font-size: 34px; letter-spacing: 3px; color: #8fd06a;
+    text-shadow: 2px 2px 0 #234d1e;
+  }
+  #panel .sub { color: #9db4cc; font-size: 12px; margin-bottom: 18px; }
+  #panel table { margin: 0 auto 18px; border-collapse: collapse; font-size: 13px; text-align: left; }
+  #panel td { padding: 3px 10px; }
+  #panel td:first-child { color: #ffd76a; white-space: nowrap; }
+  #play { font-size: 17px; color: #fff; margin: 6px 0 16px; animation: pulse 1.4s infinite; }
+  @keyframes pulse { 50% { opacity: 0.55; } }
+  #reset {
+    font-family: inherit; font-size: 12px; color: #ffb0a0; background: none;
+    border: 1px solid #7a4a42; padding: 6px 14px; cursor: pointer;
+  }
+  #reset:hover { background: rgba(255, 100, 80, 0.15); }
+  .note { color: #7d92a8; font-size: 11px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div id="underwater"></div>
+<div id="crosshair">+</div>
+<div id="info"></div>
+<div id="hotbar"></div>
+<div id="overlay">
+  <div id="panel">
+    <h1>VOXELCRAFT</h1>
+    <div class="sub">a tiny Minecraft-like world · 96 × 96 blocks</div>
+    <table>
+      <tr><td>Mouse</td><td>look around</td></tr>
+      <tr><td>W A S D</td><td>move</td></tr>
+      <tr><td>Space</td><td>jump / swim / fly up</td></tr>
+      <tr><td>Ctrl</td><td>sprint</td></tr>
+      <tr><td>F</td><td>toggle fly (Shift = fly down)</td></tr>
+      <tr><td>Left click</td><td>break block</td></tr>
+      <tr><td>Right click</td><td>place block</td></tr>
+      <tr><td>Middle click</td><td>pick block</td></tr>
+      <tr><td>1–7 / wheel</td><td>choose block</td></tr>
+      <tr><td>Esc</td><td>pause</td></tr>
+    </table>
+    <div id="play">▶ Click to play</div>
+    <button id="reset">Reset world (erases your changes)</button>
+    <div class="note">Your edits are saved in this browser. Desktop + mouse required.</div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
